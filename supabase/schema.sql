@@ -25,6 +25,10 @@ create table orders (
 alter table products enable row level security;
 alter table orders enable row level security;
 
+-- โปรเจกต์ Supabase ใหม่ต้องให้สิทธิ์ตารางแก่ API เอง (ให้เฉพาะ service_role)
+grant usage on schema public to service_role;
+grant select, insert, update on table public.products, public.orders to service_role;
+
 -- สร้างออเดอร์และตัดสต็อกในธุรกรรมเดียว ราคาคิดจากฐานข้อมูล
 create function create_order(p jsonb) returns orders language plpgsql as $$
 declare
