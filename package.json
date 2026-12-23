@@ -1,0 +1,19 @@
+{
+  "name": "fishshop",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "vite",
+    "api": "uvicorn api.index:app --reload --port 8000",
+    "build": "vue-tsc --noEmit && vite build",
+    "test": "python -m unittest discover -s tests -t ."
+  },
+  "dependencies": { "vue": "^3.5.0", "vue-router": "^4.5.0" },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "typescript": "~5.9.0",
+    "vite": "^8.0.0",
+    "vue-tsc": "^3.0.0"
+  }
+}
